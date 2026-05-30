@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HEIC Converter</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <h1>HEIC Converter</h1>
+      <p>HEIC &harr; PNG / JPG &nbsp;&middot;&nbsp; Free &nbsp;&middot;&nbsp; Local &nbsp;&middot;&nbsp; Private</p>
+    </header>
+
+    <main class="card">
+      <div class="drop-zone" id="dropZone">
+        <div class="drop-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </div>
+        <p class="drop-label">Drop images here</p>
+        <p class="drop-sub">or <span class="link" id="browseLink">browse files</span></p>
+        <p class="drop-types">HEIC &middot; PNG &middot; JPG &middot; WEBP &middot; BMP &middot; TIFF</p>
+        <input
+          type="file"
+          id="fileInput"
+          multiple
+          accept=".heic,.heif,.png,.jpg,.jpeg,.webp,.bmp,.tiff,.tif"
+          hidden
+        />
+      </div>
+
+      <div id="fileList" class="file-list hidden"></div>
+
+      <div class="format-row">
+        <span class="format-label">Convert to:</span>
+        <div class="format-buttons">
+          <button class="fmt-btn active" data-fmt="png">PNG</button>
+          <button class="fmt-btn" data-fmt="jpg">JPG</button>
+          <button class="fmt-btn" data-fmt="heic">HEIC</button>
+        </div>
+      </div>
+
+      <button id="convertBtn" class="convert-btn" disabled>
+        <span id="btnText">Select files to start</span>
+      </button>
+
+      <div id="status" class="status hidden"></div>
+    </main>
+
+    <footer>
+      <p>Open source &middot; <a href="https://github.com/JosuuCR/heic-converter" target="_blank">GitHub</a></p>
+    </footer>
+  </div>
+  <script src="/static/script.js"></script>
+</body>
+</html>
